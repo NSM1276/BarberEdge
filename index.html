@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Edge Barbershop Wien — Herrenhaarschnitt, Bartpflege & traditionelle Nassrasur in Wien 1070. Jetzt Termin buchen.">
+  <meta property="og:title" content="The Edge Barbershop Wien">
+  <meta property="og:image" content="hero-barber-chair.webp">
+  <title>The Edge Barbershop Wien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================================
+       DESIGN TOKENS & RESET
+       ============================================================================ */
+    :root {
+      --color-bg: #0D0C0B;
+      --color-bg-card: #1A1816;
+      --color-bg-warm: #231F1A;
+      --color-brass: #C9A84C;
+      --color-copper: #A0622A;
+      --color-text: #F5EFE6;
+      --color-muted: #9E9589;
+      --color-border: #4A3F2F;
+      --color-scrim: rgba(13, 12, 11, 0.72);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --radius-card: 4px;
+      --radius-pill: 50px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --container-max: 1200px;
+      --nav-height: 60px;
+    }
+
+    /* Mobile-first defaults */
+    :root {
+      --section-pad-mobile: 2rem;
+      --container-pad-mobile: 1.5rem;
+      --font-size-base: 16px;
+      --line-height-base: 1.5;
+    }
+
+    @media (min-width: 640px) {
+      :root {
+        --section-pad-mobile: 3rem;
+        --container-pad-mobile: 1.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      :root {
+        --section-pad-mobile: 4rem;
+        --container-pad-mobile: 2rem;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    main {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      main {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      body {
+        font-size: 16px;
+      }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--color-brass);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: #debb62;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================================================
+       UTILITIES
+       ============================================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-pad-mobile);
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: var(--container-pad-mobile);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .container {
+        padding-inline: var(--container-pad-mobile);
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-brass);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .eyebrow {
+        font-size: 0.8125rem;
+        letter-spacing: 0.18em;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      background: var(--color-brass);
+      color: var(--color-bg);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+      min-height: 44px;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:active {
+      background: #debb62;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(201, 168, 76, 0.3);
+    }
+
+    @media (min-width: 640px) {
+      .btn-primary {
+        padding: 0.875rem 2rem;
+        font-size: 0.9375rem;
+      }
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      background: transparent;
+      color: var(--color-brass);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      border: 1.5px solid var(--color-brass);
+      border-radius: var(--radius-pill);
+      transition: all var(--transition);
+      white-space: nowrap;
+      min-height: 44px;
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:active {
+      background: var(--color-brass);
+      color: var(--color-bg);
+      transform: translateY(-2px);
+    }
+
+    @media (min-width: 640px) {
+      .btn-ghost {
+        padding: 0.875rem 2rem;
+        font-size: 0.9375rem;
+      }
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--color-brass);
+      margin: 1rem 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.4rem 0.8rem;
+      background: var(--color-brass);
+      color: var(--color-bg);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius-pill);
+      margin-top: 0.5rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-left {
+      transform: translateX(-40px);
+    }
+
+    .reveal-right {
+      transform: translateX(40px);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0) translateY(0);
+    }
+
+    /* ============================================================================
+       NAVIGATION
+       ============================================================================ */
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      transition: background 0.4s ease, border-bottom 0.4s ease;
+      backdrop-filter: blur(0px);
+      padding: 0 1.5rem;
+    }
+
+    #nav.scrolled {
+      background: rgba(13, 12, 11, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--color-text);
+      letter-spacing: 0.02em;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo__main {
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .logo__sub {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-brass);
+    }
+
+    @media (min-width: 640px) {
+      .logo {
+        font-size: 1.2rem;
+      }
+
+      .logo__main {
+        font-size: 1rem;
+      }
+
+      .logo__sub {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .logo {
+        font-size: 1.3rem;
+      }
+
+      .logo__main {
+        font-size: 1.05rem;
+      }
+
+      .logo__sub {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+      }
+
+      #nav {
+        padding: 0 var(--container-pad-mobile);
+      }
+    }
+
+    .nav-menu {
+      display: none;
+      flex-direction: column;
+      gap: 2rem;
+      position: fixed;
+      top: var(--nav-height);
+      right: -100%;
+      width: 100%;
+      height: calc(100vh - var(--nav-height));
+      background: var(--color-bg);
+      padding: 2.5rem 1.5rem 4rem 1.5rem;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 960px) {
+      .nav-menu {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        height: auto;
+        width: auto;
+        background: transparent;
+        padding: 0;
+        gap: 3rem;
+        right: auto;
+      }
+    }
+
+    #nav.menu-open .nav-menu {
+      right: 0;
+      display: flex;
+    }
+
+    .nav-menu a {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--color-text);
+      font-weight: 500;
+      transition: color var(--transition);
+      padding: 1rem 0;
+      display: block;
+    }
+
+    .nav-menu a:hover {
+      color: var(--color-brass);
+    }
+
+    @media (min-width: 960px) {
+      .nav-menu {
+        gap: 3rem;
+      }
+
+      .nav-menu a {
+        font-size: 0.9375rem;
+        letter-spacing: 0.05em;
+        padding: 0;
+      }
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      width: 28px;
+      height: 28px;
+      background: none;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      width: 100%;
+      height: 2.5px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    #nav.menu-open .hamburger span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    #nav.menu-open .hamburger span:nth-child(2) {
+      opacity: 0;
+    }
+
+    #nav.menu-open .hamburger span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    @media (min-width: 960px) {
+      .hamburger {
+        display: none;
+      }
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .nav-cta {
+        display: inline-flex;
+      }
+    }
+
+    /* ============================================================================
+       HERO
+       ============================================================================ */
+    #hero {
+      position: relative;
+      height: 100svh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: var(--nav-height);
+    }
+
+    @media (min-width: 640px) {
+      #hero {
+        min-height: 600px;
+      }
+    }
+
+    #hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('hero-barber-chair.webp');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      z-index: 0;
+      animation: kenburns 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes kenburns {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.06);
+      }
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, var(--color-scrim) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 600px;
+      padding: 1.25rem;
+      animation: fadeInUp 1s ease 0.3s backwards;
+      margin-top: -2rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-content {
+        padding: 2rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero-content {
+        padding: var(--container-pad-mobile);
+        margin-top: 0;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero__eyebrow {
+      display: block;
+      margin-bottom: 0.75rem;
+      animation-delay: 0.4s;
+      font-size: 0.7rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero__eyebrow {
+        margin-bottom: 1rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero__eyebrow {
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    .hero__title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.25rem;
+      line-height: 1.1;
+      animation-delay: 0.5s;
+    }
+
+    @media (min-width: 640px) {
+      .hero__title {
+        font-size: 3rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero__title {
+        font-size: clamp(3rem, 8vw, 5.5rem);
+      }
+    }
+
+    .hero__title--italic {
+      font-style: italic;
+      font-weight: 600;
+      display: block;
+    }
+
+    .hero__divider {
+      margin: 0.75rem auto;
+      animation-delay: 0.6s;
+      width: 45px;
+      height: 2px;
+      background: var(--color-brass);
+    }
+
+    @media (min-width: 640px) {
+      .hero__divider {
+        margin: 1rem auto;
+        width: 60px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero__divider {
+        margin: 1.5rem auto;
+      }
+    }
+
+    .hero__slogan {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--color-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+      animation-delay: 0.7s;
+    }
+
+    @media (min-width: 640px) {
+      .hero__slogan {
+        font-size: 1.1rem;
+        margin-bottom: 1.75rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero__slogan {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+      }
+    }
+
+    .hero__ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      animation-delay: 0.8s;
+    }
+
+    @media (min-width: 640px) {
+      .hero__ctas {
+        gap: 1rem;
+        margin-bottom: 3rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero__ctas {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    .hero__scissors {
+      display: none;
+    }
+
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-10px);
+      }
+    }
+
+    .scroll-indicator svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--color-text);
+      fill: none;
+      stroke-width: 2;
+      opacity: 0.7;
+    }
+
+    /* ============================================================================
+       ABOUT
+       ============================================================================ */
+    #about {
+      padding: 2.5rem var(--container-pad-mobile);
+      background: var(--color-bg);
+    }
+
+    @media (min-width: 640px) {
+      #about {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      #about {
+        padding: 4rem 2rem;
+      }
+    }
+
+    .about-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    @media (min-width: 960px) {
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+        text-align: left;
+      }
+    }
+
+    .about__images {
+      position: relative;
+      min-height: 250px;
+    }
+
+    @media (min-width: 640px) {
+      .about__images {
+        min-height: 350px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .about__images {
+        min-height: 450px;
+      }
+    }
+
+    .about__image--main {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      border-left: 6px solid var(--color-brass);
+      z-index: 2;
+    }
+
+    @media (min-width: 640px) {
+      .about__image--main {
+        border-left-width: 8px;
+      }
+    }
+
+    .about__image--main img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+
+    .about__content {
+      padding-top: 0;
+    }
+
+    .about__intro {
+      max-width: 85%;
+    }
+
+    @media (min-width: 960px) {
+      .about__intro {
+        max-width: 100%;
+      }
+    }
+
+    .about__text {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .about__text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .about__text {
+        font-size: 1rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    .about__image--small {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin: 1rem 0 1rem 1rem;
+      float: right;
+    }
+
+    @media (min-width: 640px) {
+      .about__image--small {
+        width: 200px;
+        height: 200px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .about__image--small {
+        float: none;
+        margin: 1rem auto;
+      }
+    }
+
+    .about__features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .about__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--color-text);
+    }
+
+    .about__feature::before {
+      content: '✓';
+      color: var(--color-brass);
+      font-weight: 700;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .about__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-brass);
+      font-weight: 600;
+      margin-top: 1.5rem;
+    }
+
+    .about__link:hover {
+      color: #debb62;
+    }
+
+    /* ============================================================================
+       SERVICES
+       ============================================================================ */
+    #services {
+      position: relative;
+      padding: 2.5rem var(--container-pad-mobile);
+      background: var(--color-bg);
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      #services {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      #services {
+        padding: 4rem 2rem;
+      }
+    }
+
+    .services__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('service-mirror-reflection.webp');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      opacity: 0.15;
+    }
+
+    .services__header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+
+    .services__header .eyebrow {
+      justify-content: center;
+    }
+
+    .services-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      justify-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .services-grid {
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      max-width: 85%;
+    }
+
+    @media (min-width: 640px) {
+      .service-card {
+        max-width: 100%;
+      }
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--color-brass);
+    }
+
+    .service-card__image {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: var(--color-bg-warm);
+      min-height: 180px;
+    }
+
+    @media (min-width: 640px) {
+      .service-card__image {
+        min-height: 200px;
+      }
+    }
+
+    .service-card__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-card__image img {
+      transform: scale(1.08);
+    }
+
+    .service-card__body {
+      padding: 1.25rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .service-card__body {
+        padding: 1.5rem;
+      }
+    }
+
+    .service-card__name {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .service-card__name {
+        font-size: 1.25rem;
+      }
+    }
+
+    .service-card__desc {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--color-muted);
+      line-height: 1.5;
+      flex-grow: 1;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .service-card__desc {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+      }
+    }
+
+    .service-card__price {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-brass);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .service-card__price {
+        font-size: 1.5rem;
+      }
+    }
+
+    .service-card__tag {
+      align-self: flex-start;
+    }
+
+    .services__cta {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    /* ============================================================================
+       GALLERY
+       ============================================================================ */
+    #gallery {
+      padding: 2.5rem var(--container-pad-mobile);
+      background: var(--color-bg-warm);
+    }
+
+    @media (min-width: 640px) {
+      #gallery {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      #gallery {
+        padding: 4rem 2rem;
+      }
+    }
+
+    .gallery-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3px;
+      margin-bottom: 2rem;
+      justify-items: center;
+      max-width: 85%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 280px);
+        gap: 4px;
+      }
+    }
+
+    .gallery-tile {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--color-bg-card);
+      aspect-ratio: 1;
+      border-radius: 2px;
+      min-height: 200px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-tile {
+        min-height: 250px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .gallery-tile {
+        aspect-ratio: auto;
+        min-height: auto;
+      }
+
+      .gallery-tile--featured {
+        grid-row: span 2;
+      }
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-tile:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--color-scrim);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    .gallery-tile:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-tile__caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(180deg, transparent 0%, var(--color-scrim) 100%);
+      color: var(--color-brass);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+    }
+
+    .gallery-tile:hover .gallery-tile__caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================================
+       LIGHTBOX
+       ============================================================================ */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    #lightbox.is-open {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .lightbox__button {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      color: white;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10000;
+    }
+
+    .lightbox__button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    #lightbox-prev,
+    #lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10000;
+    }
+
+    #lightbox-prev:hover,
+    #lightbox-next:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    #lightbox-prev {
+      left: 2rem;
+    }
+
+    #lightbox-next {
+      right: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      #lightbox-prev,
+      #lightbox-next {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+
+      #lightbox-prev {
+        left: 1rem;
+      }
+
+      #lightbox-next {
+        right: 1rem;
+      }
+    }
+
+    /* ============================================================================
+       TEAM
+       ============================================================================ */
+    #team {
+      padding: 2.5rem var(--container-pad-mobile);
+      background: var(--color-bg);
+    }
+
+    @media (min-width: 640px) {
+      #team {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      #team {
+        padding: 4rem 2rem;
+      }
+    }
+
+    .team-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .team-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        max-width: 100%;
+      }
+    }
+
+    .team-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .team-card__image {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--color-bg-warm);
+    }
+
+    .team-card__image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: var(--color-brass);
+      z-index: 1;
+    }
+
+    .team-card__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .team-card__body {
+      padding: 1.5rem;
+    }
+
+    .team-card__name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 0.25rem;
+    }
+
+    .team-card__title {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--color-brass);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .team-card__bio {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .team-card__skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .team-card__skill {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--color-brass);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.05em;
+    }
+
+    /* ============================================================================
+       TESTIMONIALS
+       ============================================================================ */
+    #testimonials {
+      padding: 2.5rem var(--container-pad-mobile);
+      background: var(--color-bg-warm);
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      #testimonials {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      #testimonials {
+        padding: 4rem 2rem;
+      }
+    }
+
+    .testimonials__header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .testimonials-carousel {
+      max-width: 700px;
+      margin: 0 auto;
+      scroll-snap-type: x mandatory;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      display: flex;
+      gap: 0;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .testimonials-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .testimonial-slide {
+      flex-shrink: 0;
+      width: 100%;
+      scroll-snap-align: start;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--color-brass);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--color-text);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .testimonial-author {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      justify-content: center;
+      gap: 0.25rem;
+      margin-bottom: 0;
+    }
+
+    .testimonial-star {
+      color: var(--color-brass);
+      font-size: 1rem;
+    }
+
+    .testimonials-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .testimonials-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.3);
+      border: 1px solid var(--color-brass);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .testimonials-dot.is-active {
+      background: var(--color-brass);
+    }
+
+    /* ============================================================================
+       LOCATION
+       ============================================================================ */
+    #location {
+      padding: 2.5rem var(--container-pad-mobile);
+      background: var(--color-bg);
+    }
+
+    @media (min-width: 640px) {
+      #location {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      #location {
+        padding: 4rem 2rem;
+      }
+    }
+
+    .location-grid {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .location-grid {
+        grid-template-columns: 1fr 1fr;
+        justify-items: start;
+      }
+    }
+
+    .location__info {
+      max-width: 500px;
+      width: 85%;
+    }
+
+    @media (min-width: 960px) {
+      .location__info {
+        width: 100%;
+      }
+    }
+
+    .location__address {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .hours-table {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      margin-bottom: 2rem;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .hours-table__row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      border-bottom: 1px solid var(--color-border);
+      padding: 1rem;
+    }
+
+    .hours-table__row:last-child {
+      border-bottom: none;
+    }
+
+    .hours-table__day {
+      font-weight: 600;
+      color: var(--color-brass);
+      letter-spacing: 0.05em;
+    }
+
+    .hours-table__time {
+      color: var(--color-text);
+      text-align: right;
+    }
+
+    .location__contact {
+      margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-sans);
+      color: var(--color-text);
+    }
+
+    .contact-item a {
+      color: var(--color-brass);
+    }
+
+    .contact-item a:hover {
+      color: #debb62;
+    }
+
+    .location__image {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--color-border);
+    }
+
+    .location__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+      transition: transform 0.5s ease;
+    }
+
+    .location__image:hover img {
+      transform: scale(1.05);
+    }
+
+    .location__badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: var(--color-brass);
+      color: var(--color-bg);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    /* ============================================================================
+       BOOKING CTA
+       ============================================================================ */
+    #booking {
+      padding: 2.5rem var(--container-pad-mobile);
+      background: linear-gradient(135deg, var(--color-bg-warm) 0%, var(--color-bg) 100%);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      #booking {
+        padding: 3rem 1.5rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      #booking {
+        padding: 4rem 2rem;
+      }
+    }
+
+    .booking__title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .booking__title {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .booking__title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .booking__subtitle {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--color-muted);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .booking__ctas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .booking__alt-text {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      margin-top: 1.5rem;
+    }
+
+    .booking__alt-text a {
+      color: var(--color-brass);
+    }
+
+    /* ============================================================================
+       FOOTER
+       ============================================================================ */
+    #footer {
+      padding: 3rem var(--container-pad);
+      background: #000;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      max-width: 85%;
+      margin-left: auto;
+      margin-right: auto;
+      justify-items: center;
+      text-align: center;
+    }
+
+    @media (min-width: 960px) {
+      .footer-content {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+        max-width: var(--container-max);
+        justify-items: start;
+        text-align: left;
+      }
+    }
+
+    .footer__col h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 1rem;
+    }
+
+    .footer__col ul {
+      list-style: none;
+    }
+
+    .footer__col li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer__col a {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      color: var(--color-muted);
+      transition: color var(--transition);
+    }
+
+    .footer__col a:hover {
+      color: var(--color-brass);
+    }
+
+    .footer__slogan {
+      font-family: var(--font-serif);
+      font-size: 0.9375rem;
+      font-style: italic;
+      color: var(--color-muted);
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+
+    .footer__socials {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .footer__social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      border-radius: 50%;
+      color: var(--color-brass);
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .footer__social:hover {
+      background: var(--color-brass);
+      color: var(--color-bg);
+    }
+
+    .footer__bottom {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer__bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer__copyright {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      color: var(--color-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer__legal {
+      display: flex;
+      gap: 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+    }
+
+    .footer__legal a {
+      color: var(--color-muted);
+    }
+
+    .footer__legal a:hover {
+      color: var(--color-brass);
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================================================================
+       HEADER / NAVIGATION
+       ============================================================================ -->
+  <header id="nav">
+    <div class="nav-container">
+      <a href="#hero" class="logo">
+        <span class="logo__main">The Edge</span>
+        <span class="logo__sub">Barbershop Wien</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#about">Über uns</a>
+        <a href="#services">Leistungen</a>
+        <a href="#gallery">Galerie</a>
+        <a href="#team">Team</a>
+        <a href="#location">Kontakt</a>
+      </nav>
+      <button class="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-cta">
+        <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">Termin buchen</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================================
+         HERO SECTION
+         ============================================================================ -->
+    <section id="hero">
+      <div id="hero__bg"></div>
+      <div class="hero-content">
+        <span class="eyebrow hero__eyebrow reveal-left">Wien • Premium Barbering seit 2018</span>
+        <h1 class="hero__title reveal-left">
+          The Edge
+          <span class="hero__title--italic">Barbershop</span>
+        </h1>
+        <div class="divider hero__divider reveal"></div>
+        <p class="hero__slogan reveal-right">
+          Präzision in jeder Linie.<br>
+          Charakter in jedem Schnitt.
+        </p>
+        <div class="hero__ctas reveal">
+          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">Termin buchen</button>
+          <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior: 'smooth'})">Unsere Leistungen</button>
+        </div>
+      </div>
+
+      <div class="hero__scissors reveal-right">
+        <div class="hero__scissors--card">
+          <img src="tools-scissors-detail.webp" alt="Handgefertigte Friseurscheren" class="hero__scissors--img">
+          <p class="hero__scissors--caption">Handgefertigte Werkzeuge</p>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         ABOUT SECTION
+         ============================================================================ -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about__images reveal-left">
+            <div class="about__image--main">
+              <img src="interior-workspace-full.webp" alt="The Edge Barbershop Interior — warme Holzausstattung und professionelle Arbeitsplätze">
+            </div>
+          </div>
+
+          <div class="about__content reveal-right">
+            <div class="about__intro">
+              <span class="eyebrow">Über uns</span>
+              <h2 class="section-title">Ein Ort für Männer, die Qualität schätzen</h2>
+              <p class="about__text">
+                Im Herzen Wiens, in der trendigen Neubaugasse, haben wir einen exklusiven Rückzugsort geschaffen. Ein Ort, an dem traditionelles Handwerk auf moderne Ästhetik trifft. Hier verstehen wir Barbieren nicht nur als Dienstleistung, sondern als Kunstform.
+              </p>
+
+              <img src="tools-barber-equipment.webp" alt="Vintage Friseurwerkzeuge — Bürste, Rasiermesser und Scheren auf Holzarbeitstisch" class="about__image--small">
+
+              <p class="about__text">
+                Mit über fünf Jahren Erfahrung in Wien und einem Team von leidenschaftlichen Profis bieten wir mehr als nur einen Haarschnitt. Wir bieten ein Erlebnis. Jeder Kunde wird als Partner behandelt, der seine persönliche Stil-Vision mit uns teilt.
+              </p>
+
+              <div class="about__features">
+                <div class="about__feature">Über 5 Jahre spezialisierte Erfahrung in Wien</div>
+                <div class="about__feature">Traditionelle Techniken mit modernem Verständnis</div>
+                <div class="about__feature">Nur Premium-Pflegeprodukte und -Ausrüstung</div>
+              </div>
+
+              <a href="#services" class="about__link">
+                Zu unseren Leistungen →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         SERVICES SECTION
+         ============================================================================ -->
+    <section id="services">
+      <div class="services__bg"></div>
+      <div class="container">
+        <div class="services__header">
+          <span class="eyebrow">Leistungen</span>
+          <h2 class="section-title">Was wir für Sie tun</h2>
+          <p style="color: var(--color-muted); font-size: 1rem; margin-top: 1rem;">
+            Von klassischen Haarschnitten bis zu traditionellen Nassrasuren — alles mit höchster Handwerkskunst.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <div class="service-card reveal">
+            <div class="service-card__image">
+              <img src="service-haircut-machine.webp" alt="Barbier bei der Arbeit mit Haarschneidemaschine — professioneller Fade-Schnitt">
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__name">Herrenhaarschnitt</h3>
+              <p class="service-card__desc">Inklusive Waschen, Styling und persönliche Beratung. Von klassischen Schnitten bis zu modernen Trends.</p>
+              <div class="service-card__price">€35</div>
+              <span class="tag service-card__tag">Beliebteste Wahl</span>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-card reveal">
+            <div class="service-card__image">
+              <img src="service-beard-shaving.webp" alt="Traditionelle Nassrasur mit Rasiermesser — sorgfältige Bartpflege">
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__name">Bartpflege & Nassrasur</h3>
+              <p class="service-card__desc">Traditionelle Rasur oder Konturen-Trimming mit Premium-Produkten. Pure Entspannung.</p>
+              <div style="display: flex; gap: 1rem; margin-bottom: 0.5rem;">
+                <div class="service-card__price" style="margin: 0;">€25–30</div>
+              </div>
+              <span class="tag service-card__tag" style="background: transparent; color: var(--color-brass); border: 1px solid var(--color-brass);">Zwei Services</span>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-card reveal">
+            <div class="service-card__image">
+              <img src="service-barber-consultation.webp" alt="Barbier berät Kunden — offene Kommunikation und Planung">
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__name">Vater & Sohn Paket</h3>
+              <p class="service-card__desc">Gemeinsam verwöhnen lassen — zwei Herrenhaarschnitte im Set. Ein besonderes Erlebnis für zwei.</p>
+              <div class="service-card__price">€55</div>
+              <span class="tag service-card__tag">Familienangebot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="services__cta reveal">
+          <button class="btn-primary" onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})">Jetzt Termin buchen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         GALLERY SECTION
+         ============================================================================ -->
+    <section id="gallery">
+      <div class="container">
+        <div class="gallery-header reveal">
+          <span class="eyebrow">Galerie</span>
+          <h2 class="section-title">Unsere Arbeit</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-tile gallery-tile--featured reveal" onclick="openLightbox(0)">
+            <img src="interior-luxury-station.webp" alt="Luxus-Barber-Station mit großem beleuchteten Spiegel und schwarzem Ledersessel">
+            <div class="gallery-tile__caption">Arbeitsplatz</div>
+          </div>
+          <div class="gallery-tile reveal" onclick="openLightbox(1)">
+            <img src="style-fade-haircut-side.webp" alt="Kunde mit klassischem Fade-Haarschnitt — Seitenprofil">
+            <div class="gallery-tile__caption">Fade-Schnitt</div>
+          </div>
+          <div class="gallery-tile reveal" onclick="openLightbox(2)">
+            <img src="storefront-entrance.webp" alt="Eingang des The Edge Barbershops — klassische Barbier-Stange sichtbar">
+            <div class="gallery-tile__caption">Unser Eingang</div>
+          </div>
+          <div class="gallery-tile reveal" onclick="openLightbox(3)">
+            <img src="style-fade-haircut-close.webp" alt="Details des modernen Fade-Haarschnitts — Nahaufnahme">
+            <div class="gallery-tile__caption">Detail-Arbeit</div>
+          </div>
+          <div class="gallery-tile reveal" onclick="openLightbox(4)">
+            <img src="client-result-showcase.webp" alt="Zufriedener Kunde nach dem Service — präsentiert sein Ergebnis im Spiegel">
+            <div class="gallery-tile__caption">Ergebnis</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         TEAM SECTION
+         ============================================================================ -->
+    <section id="team">
+      <div class="container">
+        <div class="team-header reveal">
+          <span class="eyebrow">Unser Team</span>
+          <h2 class="section-title">Meister ihres Handwerks</h2>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card reveal">
+            <div class="team-card__image">
+              <img src="team-barber-portrait.webp" alt="Marco V., Head Barber — professionelles Porträt mit Arbeitskleidung">
+            </div>
+            <div class="team-card__body">
+              <h3 class="team-card__name">Marco V.</h3>
+              <p class="team-card__title">Head Barber & Inhaber</p>
+              <p class="team-card__bio">
+                Mit über 8 Jahren internationaler Erfahrung leitet Marco unser Team mit Leidenschaft und Perfektion. Spezialist für moderne Schnitte und klassische Techniken.
+              </p>
+              <div class="team-card__skills">
+                <span class="team-card__skill">Fade-Schnitte</span>
+                <span class="team-card__skill">Nassrasur</span>
+                <span class="team-card__skill">Styling</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         TESTIMONIALS SECTION
+         ============================================================================ -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="testimonials__header reveal">
+          <span class="eyebrow">Kundenstimmen</span>
+          <h2 class="section-title">Was unsere Kunden sagen</h2>
+        </div>
+
+        <div class="testimonials-carousel" id="testimonials-carousel">
+          <div class="testimonial-slide">
+            <p class="testimonial-quote">„</p>
+            <p class="testimonial-text">
+              Endlich einen Barbier gefunden, der meine Haare mit echtem Verständnis schneidet. Marco weiß genau, was er tut. Sehr empfohlen!
+            </p>
+            <p class="testimonial-author">Thomas K., Wien</p>
+            <div class="testimonial-stars">
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <p class="testimonial-quote">„</p>
+            <p class="testimonial-text">
+              Die Atmosphäre ist fantastisch, und das Ergebnis jedes Mal perfekt. Diesen Ort haben wir gebraucht!
+            </p>
+            <p class="testimonial-author">Michael R., Wien</p>
+            <div class="testimonial-stars">
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <p class="testimonial-quote">„</p>
+            <p class="testimonial-text">
+              The Edge ist nicht nur ein Barbershop, es ist ein Erlebnis. Handwerk auf höchstem Niveau. Absolute Klasse!
+            </p>
+            <p class="testimonial-author">Daniel P., Wien</p>
+            <div class="testimonial-stars">
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+              <span class="testimonial-star">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonials-dots">
+          <div class="testimonials-dot is-active" onclick="scrollCarouselToIndex(0)"></div>
+          <div class="testimonials-dot" onclick="scrollCarouselToIndex(1)"></div>
+          <div class="testimonials-dot" onclick="scrollCarouselToIndex(2)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         LOCATION SECTION
+         ============================================================================ -->
+    <section id="location">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location__info reveal-left">
+            <span class="eyebrow">Besuchen Sie uns</span>
+            <h2 class="location__address">Neubaugasse 12<br>1070 Wien</h2>
+
+            <div class="hours-table">
+              <div class="hours-table__row">
+                <div class="hours-table__day">Montag</div>
+                <div class="hours-table__time">10:00 – 20:00</div>
+              </div>
+              <div class="hours-table__row">
+                <div class="hours-table__day">Dienstag</div>
+                <div class="hours-table__time">10:00 – 20:00</div>
+              </div>
+              <div class="hours-table__row">
+                <div class="hours-table__day">Mittwoch</div>
+                <div class="hours-table__time">10:00 – 20:00</div>
+              </div>
+              <div class="hours-table__row">
+                <div class="hours-table__day">Donnerstag</div>
+                <div class="hours-table__time">10:00 – 20:00</div>
+              </div>
+              <div class="hours-table__row">
+                <div class="hours-table__day">Freitag</div>
+                <div class="hours-table__time">10:00 – 20:00</div>
+              </div>
+              <div class="hours-table__row">
+                <div class="hours-table__day">Samstag</div>
+                <div class="hours-table__time">10:00 – 20:00</div>
+              </div>
+              <div class="hours-table__row">
+                <div class="hours-table__day">Sonntag</div>
+                <div class="hours-table__time">Geschlossen</div>
+              </div>
+            </div>
+
+            <div class="location__contact">
+              <div class="contact-item">
+                <span style="font-weight: 600;">Telefon:</span>
+                <a href="tel:+43123456789">+43 1 234 567 89</a>
+              </div>
+              <div class="contact-item">
+                <span style="font-weight: 600;">E-Mail:</span>
+                <a href="mailto:info@theedge-vienna.at">info@theedge-vienna.at</a>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="window.open('https://www.google.com/maps/search/Neubaugasse+12,+1070+Wien', '_blank')">
+              Route planen
+            </button>
+          </div>
+
+          <div class="location__image reveal-right">
+            <img src="storefront-entrance.webp" alt="The Edge Barbershop Eingang auf der Neubaugasse in Wien">
+            <div class="location__badge">1070 Wien</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================================
+         BOOKING CTA SECTION
+         ============================================================================ -->
+    <section id="booking">
+      <h2 class="booking__title reveal">Bereit für Ihren nächsten Look?</h2>
+      <p class="booking__subtitle reveal">
+        Buchen Sie Ihren Termin online — schnell, einfach, unverbindlich. Treten Sie in unseren exklusiven Rückzugsort ein.
+      </p>
+      <div class="booking__ctas reveal">
+        <button class="btn-primary" onclick="alert('Online-Buchungssystem wird in Kürze implementiert. Rufen Sie uns an: +43 1 234 567 89')">Jetzt Termin buchen</button>
+      </div>
+      <p class="booking__alt-text">
+        Oder rufen Sie uns direkt an: <a href="tel:+43123456789">+43 1 234 567 89</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- ============================================================================
+       FOOTER
+       ============================================================================ -->
+  <footer id="footer">
+    <div class="footer-content">
+      <div class="footer__col">
+        <div class="logo">
+          <span class="logo__main">The Edge</span>
+          <span class="logo__sub">Barbershop Wien</span>
+        </div>
+        <p class="footer__slogan">
+          Präzision in jeder Linie. Charakter in jedem Schnitt.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#about">Über uns</a></li>
+          <li><a href="#services">Leistungen</a></li>
+          <li><a href="#gallery">Galerie</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#location">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Kontakt</h3>
+        <ul>
+          <li><a href="tel:+43123456789">+43 1 234 567 89</a></li>
+          <li><a href="mailto:info@theedge-vienna.at">info@theedge-vienna.at</a></li>
+          <li>Neubaugasse 12<br>1070 Wien</li>
+          <li style="margin-top: 1rem;">Mo–Sa: 10:00–20:00<br>So: Geschlossen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; 2024 The Edge Barbershop Wien. All rights reserved.</p>
+      <nav class="footer__legal">
+        <a href="#">Datenschutz</a>
+        <a href="#">Impressum</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============================================================================
+       LIGHTBOX
+       ============================================================================ -->
+  <div id="lightbox" aria-modal="true" role="dialog" aria-label="Bildgalerie">
+    <button id="lightbox-close" class="lightbox__button" aria-label="Schließen">×</button>
+    <button id="lightbox-prev" aria-label="Vorheriges Bild">‹</button>
+    <img id="lightbox-img" src="" alt="">
+    <button id="lightbox-next" aria-label="Nächstes Bild">›</button>
+  </div>
+
+  <script>
+    // ========================================================================
+    // NAVIGATION SCROLL BEHAVIOR
+    // ========================================================================
+    const nav = document.getElementById('nav');
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // ========================================================================
+    // MOBILE HAMBURGER MENU
+    // ========================================================================
+    hamburger.addEventListener('click', () => {
+      nav.classList.toggle('menu-open');
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('menu-open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        nav.classList.remove('menu-open');
+      }
+    });
+
+    // ========================================================================
+    // SCROLL REVEAL (Intersection Observer)
+    // ========================================================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ========================================================================
+    // GALLERY LIGHTBOX
+    // ========================================================================
+    const galleryImages = [
+      { src: 'interior-luxury-station.webp', alt: 'Luxus-Barber-Station' },
+      { src: 'style-fade-haircut-side.webp', alt: 'Fade-Haarschnitt Seitenprofil' },
+      { src: 'storefront-entrance.webp', alt: 'Barbershop Eingang' },
+      { src: 'style-fade-haircut-close.webp', alt: 'Fade-Schnitt Details' },
+      { src: 'client-result-showcase.webp', alt: 'Kundenergebnis' }
+    ];
+
+    let currentImageIndex = 0;
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+
+    function openLightbox(index) {
+      currentImageIndex = index;
+      lightboxImg.src = galleryImages[index].src;
+      lightboxImg.alt = galleryImages[index].alt;
+      lightbox.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    function prevImage() {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      lightboxImg.src = galleryImages[currentImageIndex].src;
+      lightboxImg.alt = galleryImages[currentImageIndex].alt;
+    }
+
+    function nextImage() {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      lightboxImg.src = galleryImages[currentImageIndex].src;
+      lightboxImg.alt = galleryImages[currentImageIndex].alt;
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', prevImage);
+    lightboxNext.addEventListener('click', nextImage);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevImage();
+      if (e.key === 'ArrowRight') nextImage();
+    });
+
+    // ========================================================================
+    // TESTIMONIALS AUTO-ADVANCE CAROUSEL
+    // ========================================================================
+    const testimonialsCarousel = document.getElementById('testimonials-carousel');
+    const testimonialsDots = document.querySelectorAll('.testimonials-dot');
+
+    let currentSlide = 0;
+
+    function scrollCarouselToIndex(index) {
+      const slideWidth = testimonialsCarousel.offsetWidth;
+      testimonialsCarousel.scrollLeft = slideWidth * index;
+      currentSlide = index;
+      updateDots();
+    }
+
+    function updateDots() {
+      testimonialsDots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === currentSlide);
+      });
+    }
+
+    function autoAdvanceCarousel() {
+      currentSlide = (currentSlide + 1) % 3;
+      scrollCarouselToIndex(currentSlide);
+    }
+
+    setInterval(autoAdvanceCarousel, 5000);
+
+    // ========================================================================
+    // SMOOTH SCROLL FOR NAV LINKS
+    // ========================================================================
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const offset = 70;
+          const targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
